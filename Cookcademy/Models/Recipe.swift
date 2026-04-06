@@ -10,6 +10,10 @@ import Foundation
 struct Recipe: Identifiable {
     var id = UUID()
     
+    var isValid: Bool {
+        mainInformation.isValid && !ingredients.isEmpty && !directions.isEmpty
+      }
+    
   var mainInformation: MainInformation
   var ingredients: [Ingredient]
   var directions: [Direction]
@@ -39,6 +43,10 @@ struct MainInformation {
         case dinner = "Dinner"
         case dessert = "Dessert"
     }
+    
+    var isValid: Bool {
+        !name.isEmpty && !description.isEmpty && !author.isEmpty
+      }
 }
 
 struct Ingredient {
