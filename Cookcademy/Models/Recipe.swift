@@ -35,7 +35,6 @@ struct MainInformation {
     
     enum Category: String, CaseIterable {
         case breakfast = "Breakfast"
-        case brunch = "Brunch"
         case lunch = "Lunch"
         case dinner = "Dinner"
         case dessert = "Dessert"

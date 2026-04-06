@@ -8,42 +8,38 @@
 import SwiftUI
 
 struct RecipesListView: View {
-    @StateObject var recipeData = RecipeData()
-    
+    @EnvironmentObject private var recipeData: RecipeData
+    let category: MainInformation.Category
+
     private let listBackgroundColor = AppColor.background
     private let listTextColor = AppColor.foreground
     
     var body: some View {
         List {
             ForEach(recipes) { recipe in
-                NavigationLink(recipe.mainInformation.name,
-                               destination: RecipeDetailView(recipe: recipe))
+                NavigationLink(recipe.mainInformation.name, destination: RecipeDetailView(recipe: recipe))
             }
             .listRowBackground(listBackgroundColor)
             .foregroundColor(listTextColor)
-            }
-            .navigationTitle("All Recipes")
-        
-        
+        }
+        .navigationTitle(navigationTitle)
     }
 }
 
 extension RecipesListView {
-    var recipes: [Recipe] {
-        recipeData.recipes
+    private var recipes: [Recipe] {
+        recipeData.recipes(for: category)
     }
     
-    var navigationTitle: String {
-        "All Recipes"
-      }
+    private var navigationTitle: String {
+        "\(category.rawValue) Recipes"
+    }
 }
 
-
-
 struct RecipesListView_Previews: PreviewProvider {
-  static var previews: some View {
-    NavigationView {
-      RecipesListView()
+    static var previews: some View {
+        NavigationView {
+            RecipesListView(category: .breakfast)
+        }.environmentObject(RecipeData())
     }
-  }
 }
